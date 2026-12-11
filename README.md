@@ -1,6 +1,6 @@
 # LiveCoding Application
 
-Стартовый проект для практической части Android-собеседования. В проекте подключены Kotlin, Jetpack Compose, AndroidX Lifecycle, Coroutines, Retrofit и Gson.
+Стартовый проект для практической части Android-собеседования. В проекте подключены Kotlin, Jetpack Compose, AndroidX Lifecycle, Coroutines, Retrofit, Gson и Koin.
 
 ## Запуск
 
@@ -13,6 +13,12 @@
 Время на практику — 40 минут. Сделайте экран «Цитаты» с кнопкой **«Загрузить»**. По нажатию загрузите список через Retrofit и покажите текст и автора для первых 10 цитат. Во время запроса покажите индикатор загрузки. Если запрос завершился ошибкой, покажите сообщение и дайте повторить попытку.
 
 Если останется время, устно объясните, как сохранять последний успешный список и показывать его при следующем запуске без сети.
+
+## DI
+
+Koin уже запускается из `QuotesApplication`. В [QuotesModule.kt](app/src/main/java/aston/livecoding/di/QuotesModule.kt) зарегистрирован `Retrofit` с адресом DummyJSON и Gson.
+
+Добавляйте зависимости фичи в этот модуль. Чтобы получить Retrofit при регистрации API, используйте `get<Retrofit>()`. Репозиторий можно зарегистрировать через `singleOf`, а ViewModel через `viewModelOf` и получить в Compose вызовом `koinViewModel()`.
 
 ## API
 

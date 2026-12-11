@@ -6,7 +6,9 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Test
 import org.junit.runner.RunWith
 
-import org.junit.Assert.*
+import org.junit.Assert.assertEquals
+import org.koin.core.context.GlobalContext
+import retrofit2.Retrofit
 
 /**
  * Instrumented test, which will execute on an Android device.
@@ -20,5 +22,12 @@ class ExampleInstrumentedTest {
         // Context of the app under test.
         val appContext = InstrumentationRegistry.getInstrumentation().targetContext
         assertEquals("aston.livecoding", appContext.packageName)
+    }
+
+    @Test
+    fun koinProvidesConfiguredRetrofit() {
+        val retrofit = GlobalContext.get().get<Retrofit>()
+
+        assertEquals("https://dummyjson.com/", retrofit.baseUrl().toString())
     }
 }
