@@ -16,12 +16,14 @@
 
 ## API
 
-Используйте [ZenQuotes API](https://docs.zenquotes.io/zenquotes-documentation/) во всех сборках. Запрос — `GET https://zenquotes.io/api/quotes`. Поля `q` и `a` содержат текст и автора. Пример:
+Во всех сборках используйте [DummyJSON Quotes API](https://dummyjson.com/docs/quotes). Запрос — `GET https://dummyjson.com/quotes?limit=10`. Массив находится в поле `quotes`; у каждой цитаты есть `id`, `quote` и `author`. Пример:
 
 ```json
-[
-  { "q": "Пример текста цитаты", "a": "Имя автора" }
-]
+{
+  "quotes": [
+    { "id": 1, "quote": "Пример текста цитаты", "author": "Имя автора" }
+  ]
+}
 ```
 
-Добавьте на экран ссылку на [ZenQuotes](https://zenquotes.io/). Для проверки обработки ошибки отключите интернет в эмуляторе и повторите запрос.
+Для проверки обработки ошибки отключите интернет в эмуляторе и повторите запрос.
